@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internet Solutions - IT Masa Depan</title>
+    <style>
+        :root {
+            --bg-panel: rgba(10, 10, 20, 0.6);
+            --primary: #0fb6d7;
+            --secondary: #d8dde5;
+            --accent: #ff0080;
+            --text-main: #ffffff;
+            --text-muted: #fafaff;
+            --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #0a0a14;
+            color: var(--text-main);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .bg-animate {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100vh;
+            z-index: -1;
+            background: linear-gradient(-45deg, #225cb9, #061854, #01000b, #5b5087, #03123a);
+            background-size: 400% 400%;
+            animation: gradientBG 20s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .grid-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particles {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.4;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.4; }
+            90% { opacity: 0.4; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        nav {
+            position: fixed;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 20, 0.85);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: var(--glass-border);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i { color: var(--primary); }
+        .logo span { color: var(--primary); }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+        .nav-links a:hover::after { width: 100%; }
+        
+        .nav-btn {
+            padding: 10px 25px;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary);
+            color: #0a0a14;
+            box-shadow: 0 0 20px var(--primary);
+        }
+
+        .hamburger { display: none; cursor: pointer; font-size: 1.5rem; color: var(--text-main); }
+
+        header {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .typewriter {
+            color: var(--primary);
+            border-right: 3px solid var(--primary);
+            white-space: nowrap;
+            overflow: hidden;
+            display: inline-block;
+            animation: blink 0.75s step-end infinite;
+        }
+
+        @keyframes blink { 50% { border-color: transparent; } }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .glow-btn {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--primary), #0099cc);
+            color: #000;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .glow-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 50px rgba(2, 109, 231, 0.7);
+        }
+
+        section { padding: 100px 5%; }
+
+        .section-header {
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .section-header h2 span { color: var(--primary); }
+
+        .divider {
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            margin: 0 auto;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            background: var(--bg-panel);
+            backdrop-filter: blur(10px);
+            border: var(--glass-border);
+            padding: 40px;
+            border-radius: 20px;
+            margin-top: -50px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .stat-item { text-align: center; margin: 20px; }
+        .stat-number { 
+            font-size: 3rem; 
+            font-weight: bold; 
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .stat-label { color: var(--text-muted); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--bg-panel);
+            border: var(--glass-border);
+            padding: 40px 30px;
+            border-radius: 20px;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.15);
+        }
+
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, rgba(208, 223, 225, 0.1), rgba(34, 26, 30, 0.1));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            transition: 0.4s;
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .card-icon i {
+            font-size: 2rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card h3 { 
+            margin-bottom: 15px; 
+            font-size: 1.4rem;
+            color: var(--text-main);
+        }
+        
+        .card p { 
+            color: var(--text-muted); 
+            font-size: 0.95rem; 
+            line-height: 1.7;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .member-card {
+            background: var(--bg-panel);
+            border-radius: 20px;
+            overflow: hidden;
+            border: var(--glass-border);
+            transition: 0.4s;
+            text-align: center;
+            position: relative;
+        }
+
+        .member-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 30px rgba(255, 0, 128, 0.2);
+            border-color: var(--accent);
+        }
+
+        .member-img-wrapper {
+            position: relative;
+            height: 350px;
+            overflow: hidden;
+        }
+
+        .member-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+            filter: grayscale(80%);
+        }
+
+        .member-card:hover img {
+            filter: grayscale(0%);
+            transform: scale(1.1);
+        }
+
+        .member-info {
+            padding: 25px;
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.95), transparent);
+        }
+
+        .member-info h3 { color: var(--text-main); margin-bottom: 5px; }
+        .member-info p { color: var(--primary); font-weight: 600; letter-spacing: 1px; font-size: 0.9rem; }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            background: var(--bg-panel);
+            padding: 50px;
+            border-radius: 20px;
+            border: var(--glass-border);
+        }
+
+        .contact-info h3 { font-size: 2rem; margin-bottom: 20px; }
+        
+        .info-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 15px;
+        }
+        
+        .info-icon {
+            width: 50px; height: 50px;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(255, 0, 128, 0.1));
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--primary);
+            font-size: 1.2rem;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .form-group { margin-bottom: 25px; position: relative; }
+
+        input, textarea {
+            width: 100%;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border-radius: 10px;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
+        }
+
+        label {
+            position: absolute;
+            left: 15px;
+            top: 15px;
+            color: #666;
+            pointer-events: none;
+            transition: 0.3s;
+            background-color: transparent;
+            padding: 0 5px;
+        }
+
+        input:focus ~ label,
+        input:not(:placeholder-shown) ~ label,
+        textarea:focus ~ label,
+        textarea:not(:placeholder-shown) ~ label {
+            top: -10px;
+            left: 10px;
+            font-size: 0.8rem;
+            color: var(--primary);
+            background-color: #0a0a14;
+        }
+
+        footer {
+            background: rgba(5, 5, 10, 0.9);
+            padding: 40px 5%;
+            text-align: center;
+            border-top: var(--glass-border);
+            color: var(--text-muted);
+        }
+
+        footer i {
+            margin: 0 15px;
+            cursor: pointer;
+            font-size: 1.3rem;
+            transition: 0.3s;
+        }
+
+        footer i:hover {
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        #toast {
+            visibility: hidden;
+            min-width: 280px;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #fff;
+            text-align: center;
+            border-radius: 10px;
+            padding: 16px 24px;
+            position: fixed;
+            z-index: 10000;
+            right: 30px;
+            bottom: 30px;
+            font-size: 1rem;
+            border-left: 4px solid var(--primary);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transform: translateX(120%);
+            transition: transform 0.5s, visibility 0.5s;
+        }
+
+        #toast.show {
+            visibility: visible;
+            transform: translateX(0);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { 
+                display: none; 
+                position: absolute; 
+                top: 70px; 
+                left: 0; 
+                width: 100%; 
+                background: rgba(10, 10, 20, 0.98); 
+                flex-direction: column; 
+                padding: 20px; 
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+                gap: 15px;
+            }
+            .nav-links.active { display: flex; }
+            .hamburger { display: block; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .contact-container { grid-template-columns: 1fr; padding: 30px; }
+            .stats-container { flex-direction: column; }
+            section { padding: 60px 5%; }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="bg-animate"></div>
+    <div class="grid-overlay"></div>
+    
+    <div class="particles" id="particles"></div>
+
+    <nav>
+        <div class="logo"><i class="fas fa-cube"></i> Layanan<span> IT</span></div>
+        <div class="hamburger" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+        <div class="nav-links" id="navLinks">
+            <a href="#home">Beranda</a>
+            <a href="#services">Layanan</a>
+            <a href="#ownership">Gambar Unggulan</a>
+            <a href="#contact">Kontak</a>
+            <a href="#contact" class="nav-btn">Mulai Sekarang</a>
+        </div>
+    </nav>
+
+    <header id="home">
+        <div class="hero-content">
+            <h1>Solusi IT <br> <span class="typewriter" id="typewriter"></span></h1>
+            <p>Kami membangun bisnis dengan keyakinan dan visi yang sungguh-sungguh untuk memberikan hasil terbaik dan merubah kerumitan dunia digital menjadi lebih mudah.</p>
+            <a href="#contact" class="glow-btn">Hubungi Kami</a>
+        </div>
+    </header>
+
+    <div style="padding: 0 5%; position: relative;">
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-number">999+</div>
+                <div class="stat-label">Proyek Selesai</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">98%</div>
+                <div class="stat-label">Kepuasan Klien</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">15+</div>
+                <div class="stat-label">Tahun Pengalaman</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Support</div>
+            </div>
+        </div>
+    </div>
+
+    <section id="services">
+        <div class="section-header">
+            <h2>Layanan <span>Unggulan</span></h2>
+            <div class="divider"></div>
+        </div>
+        <div class="services-grid">
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                <h3>Web Development</h3>
+                <p>Mengembangan web, pembuatan dan pemeliharaan situs web.</p>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Cyber Security</h3>
+                <p>Melindungi sistem komputer, jaringan, dan data digital dari akses, serangan, atau kerusakan yang tidak sah</p>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-cloud"></i>
+                </div>
+                <h3>Cloud Computing</h3>
+                <p> Menyediakan sumber daya komputasi sesuai permintaan, seperti penyimpanan data, daya pemrosesan, dan alat pengembangan aplikasi, melalui internet.</p>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3>AI & Automation</h3>
+                <p> kecerdasan buatan untuk melakukan dan mengoptimalkan tugas-tugas yang secara tradisional membutuhkan penilaian manusia, memungkinkan alur kerja yang lebih cerdas, adaptif, dan efisien.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="ownership">
+        <div class="section-header">
+            <h2>Contoh<span> Layanan</span></h2>
+            <div class="divider"></div>
+            <p style="margin-top: 15px; color: var(--text-muted);">Beberapa gambar layanan yang kami sediakan </p>
+        </div>
+        <div class="team-grid">
+            <div class="member-card">
+                <div class="member-img-wrapper">
+                    <img src="https://www.cybher.org/wp-content/uploads/2023/08/web-dev.jpg" alt="Direktur Utama">
+                    <div class="member-info">
+                        <h3>Web Development </h3>
+                        <p>Layanan Unggul (1)</p>
+                    </div>
+                </div>
+            </div>
+            <div class="member-card">
+                <div class="member-img-wrapper">
+                    <img src="https://www.stjohns.edu/sites/default/files/2022-05/istock-1296650655.jpg" alt="CTO">
+                    <div class="member-info">
+                        <h3>Cyber Security</h3>
+                        <p>Layanan Unggulan (2)</p>
+                    </div>
+                </div>
+            </div>
+            <div class="member-card">
+                <div class="member-img-wrapper">
+                    <img src="https://mecaluxcom.cdnwm.com/blog/img/intelligent-automation.1.4.jpg" alt="COO">
+                    <div class="member-info">
+                        <h3>Al & Automation </h3>
+                        <p>Layanan Unggulan (3)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="section-header">
+            <h2>Hubungi <span>Sekarang</span></h2>
+            <div class="divider"></div>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Mari Bicara Proyek</h3>
+                <p style="color: var(--text-muted); margin-bottom: 30px;">Siap untuk mengembangkan bisnis Anda? Isi formulir dan kami akan segera merespons.</p>
+                
+                <div class="info-row">
+                    <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div>
+                        <h4 style="margin-bottom: 5px; color: var(--text-main);">Kantor Pusat</h4>
+                        <span style="color: var(--text-muted);">Jalan mawar-pasirian,Lumajang,jawa timur</span>
+                    </div>
+                </div>
+                <div class="info-row">
+                    <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                    <div>
+                        <h4 style="margin-bottom: 5px; color: var(--text-main);">Email</h4>
+                        <span style="color: var(--text-muted);">bisnisdigital@gmail.com</span>
+                    </div>
+                </div>
+                <div class="info-row">
+                    <div class="info-icon"><i class="fas fa-phone"></i></div>
+                    <div>
+                        <h4 style="margin-bottom: 5px; color: var(--text-main);">Telepon</h4>
+                        <span style="color: var(--text-muted);">085730367805</span>
+                    </div>
+                </div>
+            </div>
+
+            <form id="contactForm">
+                <div class="form-group">
+                    <input type="text" id="name" placeholder=" " required>
+                    <label for="name">Nama Lengkap</label>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" placeholder=" " required>
+                    <label for="email">Email Bisnis</label>
+                </div>
+                <div class="form-group">
+                    <textarea id="message" rows="4" placeholder=" " required></textarea>
+                    <label for="message">Detail Proyek</label>
+                </div>
+                <button type="submit" class="glow-btn" style="width: 100%; border-radius: 10px;">Kirim Pesan</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 teknologi internet Solutions. All rights reserved.</p>
+        <div style="margin-top: 20px;">
+          
+        </div>
+    </footer>
+
+    <div id="toast">Pesan terkirim! Kami akan menghubungi Anda secepatnya.</div>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (10 + Math.random() * 20) + 's';
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // Typewriter Animation - TEKS SUDAH DIGANTI
+        const textToType = "Layanan cepat, seperti kilat";
+        const typeContainer = document.getElementById("typewriter");
+        let typeIndex = 0;
+
+        function typeWriter() {
+            if (typeIndex < textToType.length) {
+                typeContainer.innerHTML += textToType.charAt(typeIndex);
+                typeIndex++;
+                setTimeout(typeWriter, 100);
+            } else {
+                setTimeout(() => {
+                    typeContainer.innerHTML = "";
+                    typeIndex = 0;
+                    typeWriter();
+                }, 3000);
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', typeWriter);
+
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const nav = document.getElementById("navLinks");
+            nav.classList.toggle("active");
+        }
+
+        // Contact Form
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const btn = this.querySelector('button');
+            const originalText = btn.innerText;
+            
+            btn.innerText = "Mengirim...";
+            btn.style.opacity = "0.7";
+            
+            setTimeout(() => {
+                this.reset();
+                btn.innerText = originalText;
+                btn.style.opacity = "1";
+                
+                const toast = document.getElementById("toast");
+                toast.className = "show";
+                setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 3000);
+            }, 1500);
+        });
+
+        // Scroll Reveal Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.card, .member-card, .stat-item').forEach((el) => {
+            el.style.opacity = 0;
+            el.style.transform = "translateY(30px)";
+            el.style.transition = "all 0.6s ease-out";
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
